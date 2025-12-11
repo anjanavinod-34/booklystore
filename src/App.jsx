@@ -18,19 +18,9 @@ import Pnf from './pages/Pnf'
 
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
+
 import { Route, Routes } from 'react-router-dom'
 import { useState } from 'react'
-
-
-
-
-
-
-
-
-
-
-
 
 function App() {
 

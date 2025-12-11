@@ -30,6 +30,7 @@ function Home() {
         <h1 className="my-2 text-4xl">Explore Our Latest Collections</h1>
 
         <div className='md:grid grid-cols-4 w-full my-10'>
+          
           {/* duplicated  book card */}
 
           <div className='shadow rounded p-3 m-4  md:my-0'>
