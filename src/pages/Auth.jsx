@@ -1,9 +1,107 @@
 import React, { useState } from 'react'
 import { FaEye, FaEyeSlash, FaUser } from "react-icons/fa";
 import { Link } from 'react-router-dom';
+import { toast, ToastContainer } from 'react-toastify';
+
+
+
+
 function Auth({ registerURL }) {
 
   const [viewPassword, setViewPassword] = useState(false)
+
+  const [userDetails, setUserDetails] = useState({
+    username: "", email: "", password: ""
+  })
+
+  const [invalidUsername, setInvalidUsername] = useState(false)
+  const [invalidEmail, setInvalidEmail] = useState(false)
+  const [invalidPassword, setInvalidPassword] = useState(false)
+
+
+
+  // validating each input tags in auth page
+
+  const validateInputs=(inputTag)=>{
+    // console.log(inputTag);
+     const {name,value}=inputTag
+    //  console.log(name,value);
+
+
+
+    //  username---->   /^[A-Za-z _]{3,16}$/
+    //  email-------->   /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
+    //  password----->  /^.{6,}$/
+
+    // console.log(!!value.match(/^[a-zA-Z ]{3,16}$/))
+    //  console.log(!!value.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/))
+    //  console.log(!!value.match(/^.{6,}$/));
+     
+
+
+     if(name=='username'){
+      setUserDetails({...userDetails,username:value})
+      if(!!value.match(/^[a-zA-Z ]{3,16}$/)){
+        setInvalidUsername(false)
+      }
+      else{
+        setInvalidUsername(true)
+      }
+
+      
+     }
+     else if(name=='email'){
+      setUserDetails({...userDetails,email:value})
+      if(!!value.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)){
+        setInvalidEmail(false)
+      }
+      else{
+        setInvalidEmail(true)
+      }
+
+     }
+
+     else if(name=='password')
+     {
+       setUserDetails({...userDetails,password:value})
+      if(!!value.match(/^.{6,}$/)){
+        setInvalidPassword(false)
+      }
+      else{
+        setInvalidPassword(true)
+      }
+
+
+     }
+
+    
+
+
+
+
+     
+    
+
+  }
+
+
+  const handleRegister=(e)=>{
+    e.preventDefault()
+    const {username,email,password}=userDetails
+    if(username && email && password){
+             toast.success("api call")
+    }
+    else{
+      toast.warning("Please fill the form completely!!!");
+      
+    }
+
+  
+
+  }
+
+
+
 
   return (
     <div className='w-full min-h-screen flex justify-center items-center bg-[url(/loginbg.jpg)] bg-cover bg-center text-black'>
@@ -27,29 +125,46 @@ function Auth({ registerURL }) {
             {/* username-register */}
             {
               registerURL &&
-              <input type="text" className=' w-full bg-white p-2 text-black placeholder-gray-600 rounded my-5' placeholder='Username' />
+              <>
+                <input onChange={e=>validateInputs(e.target)} name='username' type="text" className=' w-full bg-white p-2 text-black placeholder-gray-600 rounded my-5' placeholder='Username' />
+              {
+                invalidUsername && 
+                  <div className='text-sm text-yellow-400 mb-3' >*Invalid Username</div>
+              }
 
+              </>
             }
 
             {/* email */}
 
-            <input type="text" className=' w-full bg-white p-2 text-black placeholder-gray-600 rounded mb-5' placeholder='Email' />
+            <>
+              <input  onChange={e=>validateInputs(e.target)}  name='email' type="text" className=' w-full bg-white p-2 text-black placeholder-gray-600 rounded mb-5' placeholder='Email' />
+              {
+                invalidEmail && <div className='text-sm text-yellow-400  mb-3'>*Invalid Email</div>
+              }
+            </>
 
 
             {/* password */}
 
+            <>
 
-            <div className='flex items-center '>
-              <input type={viewPassword ? "text" : "password"} className='w-full bg-white p-2 text-black placeholder-gray-600 rounded mb-5' placeholder='Password' />
-              {
-                viewPassword ?
-                  <FaEyeSlash onClick={() => { setViewPassword(!viewPassword) }} className='text-gray-400' style={{ marginLeft: '-30px', marginTop: "-20px" }} />
-                  :
-                  <FaEye onClick={() => { setViewPassword(!viewPassword) }} className='text-gray-400' style={{ marginLeft: '-30px', marginTop: "-20px" }} />
-              }
+              <div className='flex items-center '>
+
+                <input  onChange={e=>validateInputs(e.target)}  name='password'  type={viewPassword ? "text" : "password"} className='w-full bg-white p-2 text-black placeholder-gray-600 rounded mb-5' placeholder='Password' />
 
 
-            </div>
+                {
+                  viewPassword ?
+                    <FaEyeSlash onClick={() => { setViewPassword(!viewPassword) }} className='text-gray-400' style={{ marginLeft: '-30px', marginTop: "-20px" }} />
+                    :
+                    <FaEye onClick={() => { setViewPassword(!viewPassword) }} className='text-gray-400' style={{ marginLeft: '-30px', marginTop: "-20px" }} />
+                }
+
+
+              </div>
+             {invalidPassword &&  <div className='text-sm text-yellow-400 mb-3'>*Invalid Password</div>}
+            </>
 
             {/* forgot password */}
 
@@ -63,14 +178,16 @@ function Auth({ registerURL }) {
             }
 
             {/* btn register/login */}
+
+
             <div className='text-center'>
 
               {
                 registerURL ?
-                  <button className='bg-green-600 p-2 w-full rounded'>REGISTER</button>
+                  <button  onClick={handleRegister}  className='bg-green-600 p-2 mt-4 w-full rounded'>REGISTER</button>
                   :
 
-                  <button className='bg-green-600 p-2 w-full rounded'>LOGIN</button>
+                  <button className='bg-green-600 p-2 mt-4 w-full rounded'>LOGIN</button>
 
               }
 
@@ -98,6 +215,7 @@ function Auth({ registerURL }) {
 
 
       </div>
+      <ToastContainer position='top-center' autoClose={3000} theme='colored'/>
 
     </div>
   )
